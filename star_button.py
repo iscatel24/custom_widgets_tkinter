@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import Tk
 
 
-class Star_button():
+class StarButton():
     def __init__(self, root,):
         self.root = root
         self.canvas = tk.Canvas(self.root)
