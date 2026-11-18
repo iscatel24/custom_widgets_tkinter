@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import Tk
 
 
-class Star_button():
+class StarButton():
     def __init__(self, root,):
         self.root = root
         self.canvas = tk.Canvas(self.root)
@@ -33,7 +33,7 @@ if __name__ == "__main__":
 
 
 
-    star_button = Star_button(window)
+    star_button = StarButton(window)
     def star():
         star_button.canvas.itemconfig(star_button.item,fill="red")
         print(f"Item star is clicked!")
@@ -42,7 +42,7 @@ if __name__ == "__main__":
         star_button2.canvas.itemconfig(star_button2.item,fill="green")
         print(f"Item star2 is clicked!")
     star_button.make_star(star,"star1")
-    star_button2 = Star_button(window)
+    star_button2 = StarButton(window)
     star_button2.make_star(star2,"star2")
 
     star_button.canvas.pack(side="left")
