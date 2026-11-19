@@ -49,10 +49,6 @@ class StarButton():
 if __name__ == "__main__":
     window = Tk()
 
-
-
-
-
     star_button = StarButton(window)
     def star():
         star_button.canvas.itemconfig(star_button.item,fill="red")
