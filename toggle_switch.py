@@ -49,16 +49,19 @@ class Toggle_Switch():
         self.canvas.move(self.ins, -1,0)
         self.canvas.after(1, self.move_off)
 
+# for test make this self.canvas.tag_bind(self.ins, "<Button-1>", lambda event: self.move_on(),print(self.status_()))
+# in if and elif condition
     def motion(self):
         if self.canvas.bbox(self.ins) == self.canvas.bbox(self.point1):
             self.canvas.tag_bind(self.ins, "<Button-1>", lambda event: self.move_on())
         elif self.canvas.bbox(self.ins) == self.canvas.bbox(self.point2):
             self.canvas.tag_bind(self.ins, "<Button-1>", lambda event: self.move_off())
 
-    def status(self):
+    def status_(self):
         if self.canvas.bbox(self.ins) == self.canvas.bbox(self.point1):
             return False
-        elif self.canvas.bbox(self.ins) == self.canvas.bbox(self.point2):
+
+        if self.canvas.bbox(self.ins) == self.canvas.bbox(self.point2):
             return True
 
 
@@ -90,13 +93,11 @@ if __name__ == "__main__":
     ts2 = Toggle_Switch(window, "main2")
     ts.make_switch()
     ts.canvas.pack()
-    print(ts.status())
-    ts.status()
+    print(ts.status_())
     ts.resize(0.5, 10)
     ts2.make_switch()
     ts2.canvas.pack()
-    print(ts2.status())
-    ts2.status()
+    print(ts2.status_())
     ts2.resize(0.2,5,True)
     window.mainloop()
 
