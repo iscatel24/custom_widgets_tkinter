@@ -10,7 +10,11 @@ class StarButton():
         self.poly = None
 
 
-    def make_star(self,command,tag,enter_color,leave_color):
+    def make_star(self,command,tag,main_color,enter_color=None,leave_color=None):
+        if enter_color is None:
+            enter_color = main_color
+        if leave_color is None:
+            leave_color = main_color
         tag = str(tag)
         self.poly = self.canvas.create_polygon(59, 100,
                               75, 50,
@@ -22,7 +26,7 @@ class StarButton():
                               40, 192,
                               47, 135,
                               8, 101,
-                              59, 100, fill="yellow", tags=tag)
+                              59, 100, fill=main_color, tags=tag)
         self.canvas.tag_bind(tag, '<Enter>', lambda event: self.canvas.itemconfigure(self.item,
                                                                                      fill = enter_color))
         self.canvas.tag_bind(tag, '<Leave>', lambda event: self.canvas.itemconfigure(self.item,
