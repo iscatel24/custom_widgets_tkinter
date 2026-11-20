@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import Tk
 
 
-class Toggle_Switch():
+class ToggleSwitch():
     def __init__(self,root,tag,):
         self.canvas = tk.Canvas(root)
         self.switch1 = None
@@ -29,6 +29,7 @@ class Toggle_Switch():
         self.canvas.move(self.ins, 20, 15)
         self.text = self.canvas.create_text(138, 150, text="OFF", font=("Comic sans", self.current_font_size, "bold"))
         self.canvas.tag_bind(self.ins, "<Button-1>", lambda event: self.move_on())
+        self.canvas.tag_bind(self.tag, "<Button-1>", lambda event: self.move_on())
 
     def move_on(self):
         if self.canvas.bbox(self.ins) == self.canvas.bbox(self.point2):
@@ -36,6 +37,8 @@ class Toggle_Switch():
             self.canvas.itemconfigure(self.text,text="ON")
             self.motion()
             return True
+        self.canvas.tag_bind(self.ins, "<Button-1>", lambda event: None)
+        self.canvas.tag_bind(self.tag, "<Button-1>", lambda event: None)
         self.canvas.move(self.ins, 1,0)
         self.canvas.after(1, self.move_on)
 
@@ -46,6 +49,8 @@ class Toggle_Switch():
             self.canvas.itemconfigure(self.text,text="OFF")
             self.motion()
             return False
+        self.canvas.tag_bind(self.ins, "<Button-1>", lambda event: None)
+        self.canvas.tag_bind(self.tag, "<Button-1>", lambda event: None)
         self.canvas.move(self.ins, -1,0)
         self.canvas.after(1, self.move_off)
 
@@ -54,8 +59,10 @@ class Toggle_Switch():
     def motion(self):
         if self.canvas.bbox(self.ins) == self.canvas.bbox(self.point1):
             self.canvas.tag_bind(self.ins, "<Button-1>", lambda event: self.move_on())
+            self.canvas.tag_bind(self.tag, "<Button-1>", lambda event: self.move_on())
         elif self.canvas.bbox(self.ins) == self.canvas.bbox(self.point2):
             self.canvas.tag_bind(self.ins, "<Button-1>", lambda event: self.move_off())
+            self.canvas.tag_bind(self.tag, "<Button-1>", lambda event: self.move_off())
 
     def status_(self):
         if self.canvas.bbox(self.ins) == self.canvas.bbox(self.point1):
@@ -89,8 +96,8 @@ if __name__ == "__main__":
 
     window = Tk()
 
-    ts = Toggle_Switch(window,"main")
-    ts2 = Toggle_Switch(window, "main2")
+    ts = ToggleSwitch(window,"main")
+    ts2 = ToggleSwitch(window, "main2")
     ts.make_switch()
     ts.canvas.pack()
     print(ts.status_())
