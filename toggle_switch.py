@@ -14,6 +14,7 @@ class ToggleSwitch():
         self.text = None
         self.tag = tag
         self.current_font_size = 14
+        self.state = False
 
 
     def make_switch(self):
@@ -66,10 +67,12 @@ class ToggleSwitch():
 
     def status_(self):
         if self.canvas.bbox(self.ins) == self.canvas.bbox(self.point1):
-            return False
+            self.state = False
+            return self.state
 
         if self.canvas.bbox(self.ins) == self.canvas.bbox(self.point2):
-            return True
+            self.state = True
+            return self.state
 
 
     def resize(self,size,text_dist,del_text=None):
