@@ -68,8 +68,8 @@ class CircularProgressBar():
         self.canvas.itemconfigure(self.oval1, state=tk.HIDDEN)
 
     def add_percent(self,percent):
-        self.a_percent = percent
-        self.a_target = self.extent - (self.a_percent / 100 * self.extent)
+        self.a_percent = percent + self.text_percent
+        self.a_target = -359 + int((self.a_percent / 100 * 359))
         self.a_step = 1 / 100 * self.extent
 
         self.add_percent_after()
@@ -81,7 +81,6 @@ class CircularProgressBar():
         if int(self.extent) == target:
             if self.text_percent == 100:
                 self.canvas.itemconfigure(self.arc1, state=tk.HIDDEN)
-            print(self.extent)
             return True
         dx =  min(3.59, target - self.extent)
         self.extent = self.extent + dx
@@ -92,13 +91,13 @@ class CircularProgressBar():
 
     def add_percent_after(self):
         target = self.a_target
-        if self.a_percent + self.text_percent > 100:
+        if self.a_percent > 100:
             raise ValueError("you cant have more 100%")
         if int(self.extent) == target:
             if self.text_percent == 100:
                 self.canvas.itemconfigure(self.arc1, state=tk.HIDDEN)
             return True
-        dx = min(self.a_step * -1, target - self.extent)
+        dx = min(3.59, target - self.extent)
         self.extent = self.extent + dx
         self.canvas.itemconfigure(self.arc1, extent=self.extent)
         self.text_percent += 1
