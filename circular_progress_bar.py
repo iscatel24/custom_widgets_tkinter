@@ -5,8 +5,6 @@ from tkinter import Tk
 class CircularProgressBar():
     def __init__(self,window,tag):
         self.canvas = tk.Canvas(window)
-        self.arc = None
-
         self.percent = 359
         self.tag = tag
         self.arc1 = None
@@ -19,6 +17,10 @@ class CircularProgressBar():
         self.step = None
         self.text_percent = 0
         self.oval1 = None
+        self.a_percent = 0
+        self.a_target = None
+        self.a_step = None
+
 
     def mk_circular_pb(self):
 
@@ -37,7 +39,10 @@ class CircularProgressBar():
                                             fill="white",tags=self.tag)
         self.current_font_size = 14
         self.text = self.canvas.create_text(center_x, center_y, text="0%",
-                                            font=("Comic sans", self.current_font_size, "bold"))
+                                            font=("Comic sans", self.current_font_size, "bold"),
+                                            anchor="center")
+        self.canvas.itemconfigure(self.oval1, state=tk.HIDDEN)
+
 
     def animation(self,speed,percent):
         self.text_percent = 0
@@ -46,11 +51,28 @@ class CircularProgressBar():
             raise ValueError("Invalid percent")
         else:
             self.extent = -359.4
+            self.canvas.itemconfigure(self.arc1, extent=self.extent)
             self.canvas.itemconfigure(self.arc1, state=tk.NORMAL)
+            self.canvas.itemconfigure(self.oval1, state=tk.NORMAL)
             self.percent = percent/100*359.4
             self.speed = speed
             if self.animation_after():
                 return True
+
+    def restart(self):
+        self.extent = -359.4
+        self.canvas.itemconfigure(self.arc1, extent=self.extent)
+        self.canvas.itemconfigure(self.arc1, state=tk.NORMAL)
+        self.text_percent = 0
+        self.canvas.itemconfigure(self.text, text=f"{self.text_percent}%")
+        self.canvas.itemconfigure(self.oval1, state=tk.HIDDEN)
+
+    def add_percent(self,percent):
+        self.a_percent = percent
+        self.a_target = self.extent - (self.a_percent / 100 * self.extent)
+        self.a_step = 1 / 100 * self.extent
+
+        self.add_percent_after()
 
 
 
@@ -59,6 +81,7 @@ class CircularProgressBar():
         if int(self.extent) == target:
             if self.text_percent == 100:
                 self.canvas.itemconfigure(self.arc1, state=tk.HIDDEN)
+            print(self.extent)
             return True
         dx =  min(3.59, target - self.extent)
         self.extent = self.extent + dx
@@ -66,6 +89,22 @@ class CircularProgressBar():
         self.text_percent += 1
         self.canvas.itemconfigure(self.text, text=f"{self.text_percent}%")
         self.canvas.after(self.speed, self.animation_after)
+
+    def add_percent_after(self):
+        target = self.a_target
+        if self.a_percent + self.text_percent > 100:
+            raise ValueError("you cant have more 100%")
+        if int(self.extent) == target:
+            if self.text_percent == 100:
+                self.canvas.itemconfigure(self.arc1, state=tk.HIDDEN)
+            return True
+        dx = min(self.a_step * -1, target - self.extent)
+        self.extent = self.extent + dx
+        self.canvas.itemconfigure(self.arc1, extent=self.extent)
+        self.text_percent += 1
+        self.canvas.itemconfigure(self.text, text=f"{self.text_percent}%")
+        self.canvas.after(self.speed, self.add_percent_after)
+
 
     def resize(self,size,del_text=None):
         if del_text == True:
@@ -75,12 +114,13 @@ class CircularProgressBar():
         self.canvas.scale(self.tag, 0, 0, size, size)
         self.canvas.scale(self.arc1, 0, 0, size, size)
         self.canvas.itemconfigure(self.text,
-                                  font= ("Comic sans",int(self.current_font_size*size),"bold"),
-                                  anchor= "w")
+                                  font= ("Comic sans",int(self.current_font_size*size),"bold"))
         self.canvas.scale(self.text, 0, 0, size, size)
-        x1, y1, x2, y2 = self.canvas.bbox(self.oval1)
-        self.canvas.move("all", -x1, -y1)
-        bbox = self.canvas.bbox(self.oval1)
+        x1, y1, x2, y2 = self.canvas.bbox(self.arc1)
+        self.canvas.move(self.arc1, -x1, -y1)
+        self.canvas.move(self.tag, -x1, -y1)
+        self.canvas.move(self.oval1, -x1, -y1)
+        bbox = self.canvas.bbox(self.oval)
         center_x = (bbox[0] + bbox[2]) / 2
         center_y = (bbox[1] + bbox[3]) / 2
         self.canvas.coords(self.text, center_x, center_y)
@@ -98,8 +138,9 @@ if __name__ == "__main__":
     pg.mk_circular_pb()
     #pg.animation(9,50,36)
     print(30/100*-360)
-    button = tk.Button(window,text="test",command=lambda :pg.animation(4,100))
-    #pg.resize(0.5)
+    button = tk.Button(window,text="test",command=lambda :pg.add_percent(20))
+    pg.animation(4,50)
+    pg.resize(1)
 
 
 
