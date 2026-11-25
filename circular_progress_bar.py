@@ -135,17 +135,24 @@ if __name__ == "__main__":
 
     pg = CircularProgressBar(window,"main")
     pg.mk_circular_pb()
-    #pg.animation(9,50,36)
-    print(30/100*-360)
-    button = tk.Button(window,text="test",command=lambda :pg.add_percent(20))
+    button = tk.Button(window,text="test",command=lambda :pg.add_percent(10))
     pg.animation(4,50)
-    pg.resize(1)
+    pg.resize(0.5)
+
+    pg1 = CircularProgressBar(window, "main")
+    pg1.mk_circular_pb()
+    button1 = tk.Button(window, text="test", command=lambda: pg1.add_percent(10))
+    pg1.animation(0, 50)
+    pg1.resize(1)
 
 
 
 
     button.pack()
     pg.canvas.pack()
+
+    button1.pack()
+    pg1.canvas.pack()
 
 
     window.mainloop()
