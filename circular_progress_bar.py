@@ -20,6 +20,7 @@ class CircularProgressBar():
         self.a_percent = 0
         self.a_target = None
         self.a_step = None
+        self.guard = False
 
 
     def mk_circular_pb(self):
@@ -45,19 +46,23 @@ class CircularProgressBar():
 
 
     def animation(self,speed,percent):
-        self.text_percent = 0
-        self.canvas.itemconfigure(self.text, text=f"{self.text_percent}%")
-        if percent > 100 or percent < 0:
-            raise ValueError("Invalid percent")
+        if self.guard == False:
+            self.text_percent = 0
+            self.canvas.itemconfigure(self.text, text=f"{self.text_percent}%")
+            if percent > 100 or percent < 0:
+                raise ValueError("Invalid percent")
+            else:
+                    self.extent = -359.4
+                    self.canvas.itemconfigure(self.arc1, extent=self.extent)
+                    self.canvas.itemconfigure(self.arc1, state=tk.NORMAL)
+                    self.canvas.itemconfigure(self.oval1, state=tk.NORMAL)
+                    self.percent = percent/100*359.4
+                    self.guard = True
+                    self.speed = speed
+                    if self.animation_after():
+                        return True
         else:
-            self.extent = -359.4
-            self.canvas.itemconfigure(self.arc1, extent=self.extent)
-            self.canvas.itemconfigure(self.arc1, state=tk.NORMAL)
-            self.canvas.itemconfigure(self.oval1, state=tk.NORMAL)
-            self.percent = percent/100*359.4
-            self.speed = speed
-            if self.animation_after():
-                return True
+            return None
 
     def restart(self):
         self.extent = -359.4
@@ -68,17 +73,21 @@ class CircularProgressBar():
         self.canvas.itemconfigure(self.oval1, state=tk.HIDDEN)
 
     def add_percent(self,percent):
-        self.a_percent = percent + self.text_percent
-        self.a_target = -359 + int((self.a_percent / 100 * 359))
-        self.a_step = 1 / 100 * self.extent
+        if self.guard ==  False:
+            self.a_percent = percent + self.text_percent
+            self.a_target = -359 + int((self.a_percent / 100 * 359))
+            self.a_step = 1 / 100 * self.extent
 
-        self.add_percent_after()
+            self.add_percent_after()
+        else:
+            return None
 
 
 
     def animation_after(self):
         target = -359 + int(self.percent)
         if int(self.extent) == target:
+            self.guard = False
             if self.text_percent == 100:
                 self.canvas.itemconfigure(self.arc1, state=tk.HIDDEN)
             return True
@@ -94,6 +103,7 @@ class CircularProgressBar():
         if self.a_percent > 100:
             raise ValueError("you cant have more 100%")
         if int(self.extent) == target:
+            self.guard = False
             if self.text_percent == 100:
                 self.canvas.itemconfigure(self.arc1, state=tk.HIDDEN)
             return True
@@ -115,11 +125,11 @@ class CircularProgressBar():
         self.canvas.itemconfigure(self.text,
                                   font= ("Comic sans",int(self.current_font_size*size),"bold"))
         self.canvas.scale(self.text, 0, 0, size, size)
-        x1, y1, x2, y2 = self.canvas.bbox(self.arc1)
+        x1, y1, x2, y2 = self.canvas.bbox(self.oval1)
         self.canvas.move(self.arc1, -x1, -y1)
         self.canvas.move(self.tag, -x1, -y1)
         self.canvas.move(self.oval1, -x1, -y1)
-        bbox = self.canvas.bbox(self.oval)
+        bbox = self.canvas.bbox(self.oval1)
         center_x = (bbox[0] + bbox[2]) / 2
         center_y = (bbox[1] + bbox[3]) / 2
         self.canvas.coords(self.text, center_x, center_y)
@@ -135,15 +145,14 @@ if __name__ == "__main__":
 
     pg = CircularProgressBar(window,"main")
     pg.mk_circular_pb()
-    button = tk.Button(window,text="test",command=lambda :pg.add_percent(10))
+    button = tk.Button(window,text="test",command=lambda :pg.resize(0.5))
     pg.animation(4,50)
-    pg.resize(0.5)
-
+    #pg.resize(0.5)
     pg1 = CircularProgressBar(window, "main")
     pg1.mk_circular_pb()
+    pg1.animation(100, 100)
     button1 = tk.Button(window, text="test", command=lambda: pg1.add_percent(10))
-    pg1.animation(0, 50)
-    pg1.resize(1)
+
 
 
 
