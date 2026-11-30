@@ -77,7 +77,7 @@ class CircularProgressBar():
             self.a_percent = percent + self.text_percent
             self.a_target = -359 + int((self.a_percent / 100 * 359))
             self.a_step = 1 / 100 * self.extent
-
+            self.guard = True
             self.add_percent_after()
         else:
             return None
@@ -118,6 +118,7 @@ class CircularProgressBar():
     def resize(self,size,del_text=None):
         if del_text == True:
             self.canvas.itemconfigure(self.text, state=tk.HIDDEN)
+        self.canvas.itemconfigure(self.oval1, state=tk.NORMAL)
         self.canvas.scale(self.oval1, 0, 0, size, size)
 
         self.canvas.scale(self.tag, 0, 0, size, size)
@@ -134,6 +135,7 @@ class CircularProgressBar():
         center_y = (bbox[1] + bbox[3]) / 2
         self.canvas.coords(self.text, center_x, center_y)
         self.canvas.config(width=x2 - x1, height=y2 - y1)
+        self.canvas.itemconfigure(self.oval1, state=tk.HIDDEN)
 
 
 
@@ -146,11 +148,11 @@ if __name__ == "__main__":
     pg = CircularProgressBar(window,"main")
     pg.mk_circular_pb()
     button = tk.Button(window,text="test",command=lambda :pg.resize(0.5))
-    pg.animation(4,50)
+    #pg.animation(4,50)
     #pg.resize(0.5)
     pg1 = CircularProgressBar(window, "main")
     pg1.mk_circular_pb()
-    pg1.animation(100, 100)
+    pg1.animation(200, 100)
     button1 = tk.Button(window, text="test", command=lambda: pg1.add_percent(10))
 
 
