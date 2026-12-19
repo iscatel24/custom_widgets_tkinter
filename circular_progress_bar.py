@@ -159,10 +159,10 @@ if __name__ == "__main__":
 
 
 
-    button.pack()
-    pg.canvas.pack()
+    #button.pack()
+    #pg.canvas.pack()
 
-    button1.pack()
+    #button1.pack()
     pg1.canvas.pack()
 
 

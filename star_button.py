@@ -63,10 +63,10 @@ if __name__ == "__main__":
         print(f"Item star2 is clicked!")
     star_button.make_star(star,"star1","black","yellow")
     star_button2 = StarButton(window)
-    star_button2.make_star(star2,"star2","purple","yellow")
+    star_button2.make_star(star2,"star2","yellow","black")
 
     star_button.resize_star(star_button.poly,0.2,0.2)
-    star_button.canvas.pack(side="left")
+    #star_button.canvas.pack(side="left")
     star_button2.canvas.pack(side="left")
 
 
