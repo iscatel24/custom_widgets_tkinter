@@ -30,15 +30,15 @@ Clone the repository and navigate to the project folder.
 Run each component independently:
 
 ```bash
-python CircularProgressBar.py
+python circular_progress_bar.py
 ```
 
 ```bash
-python StarButton.py
+python star_button.py
 ```
 
 ```bash
-python ToggleSwitch.py
+python toggle_switch.py
 ```
 
 On Windows, use `python`. On systems where Python is configured as `python3`, replace `python` with `python3`.
@@ -105,15 +105,15 @@ A graphical ON/OFF switch with animated movement between states. The component s
 ```text
 project/
 │
-├── CircularProgressBar.py
-├── StarButton.py
-├── ToggleSwitch.py
+├── circular_progress_bar.py
+├── star_button.py
+├── toggle_switch.py
 │
 ├── docs/
 │   └── screenshots/
-│       ├── circular-progress-bar.png
-│       ├── star-button.png
-│       └── toggle-switch.png
+│       ├── circular_progress_bar.png
+│       ├── star_button.png
+│       └── toggle_switch.png
 │
 └── README.md
 ```
